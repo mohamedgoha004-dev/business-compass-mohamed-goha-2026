@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بوصلة الأعمال | Mohamed Goha</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="logo">✦</span><div><b>بوصلة الأعمال</b><small>قرار أوضح. نمو أذكى.</small></div></div>
+  <nav>
+    <button class="nav active" data-page="dashboard">لوحة التحكم</button>
+    <button class="nav" data-page="sales">المبيعات</button>
+    <button class="nav" data-page="expenses">المصروفات</button>
+    <button class="nav" data-page="inventory">المنتجات والمخزون</button>
+    <button class="nav" data-page="reports">التقارير والتحليلات</button>
+  </nav>
+  <div class="side-note">بياناتك محفوظة على هذا الجهاز فقط.</div>
+</aside>
+<main>
+  <header><div><span class="muted">مساحة إدارة مشروعك</span><h1 id="pageTitle">لوحة التحكم</h1></div><span class="date" id="today"></span></header>
+  <section id="dashboard" class="page">
+    <div class="welcome"><div><span class="eyebrow">BUSINESS COMPASS</span><h2>أهلاً بك في بوصلة الأعمال</h2><p>تابع أرقام مشروعك واتخذ قراراتك بثقة.</p></div><span class="compass">⌖</span></div>
+    <div class="stats">
+      <article class="stat"><span>إجمالي المبيعات</span><strong id="totalSales">0 ج.م</strong></article>
+      <article class="stat"><span>إجمالي المصروفات</span><strong id="totalExpenses">0 ج.م</strong></article>
+      <article class="stat"><span>صافي الربح التقريبي</span><strong id="netProfit">0 ج.م</strong></article>
+      <article class="stat"><span>عدد المنتجات</span><strong id="productCount">0</strong></article>
+    </div>
+    <div class="panel"><h3>ملخص سريع</h3><p id="summary">ابدأ بإضافة منتجاتك ثم سجّل المبيعات والمصروفات لمتابعة أداء مشروعك.</p></div>
+  </section>
+  <section id="sales" class="page hidden">
+    <div class="panel"><h3>تسجيل عملية بيع</h3><form id="saleForm" class="form-grid">
+      <label>المنتج<select id="saleProduct" required></select></label><label>الكمية<input id="saleQty" type="number" min="1" value="1" required></label><label>سعر الوحدة<input id="salePrice" type="number" min="0" step=".01" required></label><button class="primary">إضافة البيع</button>
+    </form></div><div class="panel"><h3>عمليات البيع</h3><div id="salesList"></div></div>
+  </section>
+  <section id="expenses" class="page hidden">
+    <div class="panel"><h3>إضافة مصروف</h3><form id="expenseForm" class="form-grid">
+      <label>وصف المصروف<input id="expenseName" required placeholder="مثال: إيجار المحل"></label><label>المبلغ بالجنيه<input id="expenseAmount" type="number" min="0.01" step=".01" required></label><button class="primary">إضافة المصروف</button>
+    </form></div><div class="panel"><h3>قائمة المصروفات</h3><div id="expensesList"></div></div>
+  </section>
+  <section id="inventory" class="page hidden">
+    <div class="panel"><h3>إضافة منتج</h3><form id="productForm" class="form-grid">
+      <label>اسم المنتج<input id="productName" required></label><label>سعر البيع<input id="productPrice" type="number" min="0" step=".01" required></label><label>التكلفة<input id="productCost" type="number" min="0" step=".01" required></label><label>الكمية<input id="productStock" type="number" min="0" step="1" required></label><button class="primary">إضافة المنتج</button>
+    </form></div><div class="panel"><h3>المخزون</h3><div id="productsList"></div></div>
+  </section>
+  <section id="reports" class="page hidden"><div class="panel"><h3>التقارير والتحليلات</h3><div id="reportText"></div></div></section>
+  <footer>بوصلة الأعمال · تطوير <b>Mohamed Goha</b></footer>
+</main>
+<script src="src/app.js"></script>
+</body></html>
